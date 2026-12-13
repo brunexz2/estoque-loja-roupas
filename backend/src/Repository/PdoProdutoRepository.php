@@ -57,8 +57,10 @@ final class PdoProdutoRepository {
     }
     public function ajustarEstoque(int $id, int $delta): void {
         $s = $this->pdo->prepare(
-            'UPDATE produtos SET quantidade_estoque = quantidade_estoque + :delta WHERE id = :id');
-        $s->execute(['delta' => $delta, 'id' => $id]);
+            'UPDATE produtos SET quantidade_estoque = quantidade_estoque + CAST(:delta AS SIGNED) WHERE id = :id');
+        $s->bindValue('delta', $delta, \PDO::PARAM_INT);
+        $s->bindValue('id', $id, \PDO::PARAM_INT);
+        $s->execute();
     }
     /** @return array<string,mixed> */
     public function resumo(): array {
