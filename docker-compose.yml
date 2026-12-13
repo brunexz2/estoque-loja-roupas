@@ -1,18 +1,18 @@
 services:
   mysql:
-    image: mysql:8.4
+    image: mariadb:11
     container_name: estoque-roupas-mysql
     environment:
-      MYSQL_DATABASE: ${DB_NAME:-estoque_roupas}
-      MYSQL_USER: ${DB_USER:-estoque_user}
-      MYSQL_PASSWORD: ${DB_PASS:-estoque_pass}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASS:-root_pass}
+      MARIADB_DATABASE: ${DB_NAME:-estoque_roupas}
+      MARIADB_USER: ${DB_USER:-estoque_user}
+      MARIADB_PASSWORD: ${DB_PASS:-estoque_pass}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-root_pass}
     ports:
       - "127.0.0.1:${DB_EXTERNAL_PORT:-3307}:3306"
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 5s
       timeout: 3s
       retries: 20

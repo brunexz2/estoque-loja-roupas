@@ -2,7 +2,7 @@
 
 Sistema web de **controle de estoque de uma loja de roupas**, construído usando como
 base a arquitetura do [gestao-condominio](https://github.com/nathanesantana/gestao-condominio)
-(mesma stack sem frameworks: **PHP 8.3 + MySQL 8.4 + HTML/CSS/JavaScript puro + Docker**,
+(mesma stack sem frameworks: **PHP 8.3 + MariaDB 11 (compatível com MySQL) + HTML/CSS/JavaScript puro + Docker**,
 camadas Router → Controller → Service → Repository → PDO, paginação, validação dupla
 navegador + API e testes automatizados), mas com domínio, cores, estilos, validadores
 e banco de dados próprios — e uma **ferramenta nova** que não existe no sistema-base.
@@ -50,7 +50,7 @@ docker compose up -d --build
 
 - Frontend: <http://localhost:8080>
 - API: <http://localhost:8081>
-- MySQL: `127.0.0.1:3307` (porta externa 3307 para não conflitar com MySQL local)
+- MariaDB/MySQL: `127.0.0.1:3307` (porta externa 3307 para não conflitar com MySQL local)
 
 Para parar: `docker compose down` (mantém os dados) ou `docker compose down -v` (apaga o banco).
 
@@ -105,7 +105,7 @@ produtos (1) ─────────────< (N) movimentacoes
   criado_em / atualizado_em
 ```
 
-DDL em `backend/database/schema.mysql.sql` (MySQL) e `backend/database/schema.sql`
+DDL em `backend/database/schema.mysql.sql` (MariaDB/MySQL) e `backend/database/schema.sql`
 (SQLite, para testes). Acesso só com PDO e prepared statements.
 
 ## Estrutura
