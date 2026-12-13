@@ -1,0 +1,1 @@
+{"name":"estoque-loja-roupas-frontend","private":true,"scripts":{"test":"node tests/rodar.js"},"type":"module"}

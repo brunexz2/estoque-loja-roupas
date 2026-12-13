@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estoque — Loja de Roupas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div>
+        <p class="marca">Boutique</p>
+        <h1>Controle de Estoque</h1>
+        <p class="subtitulo">Produtos, movimentações e precificação da loja</p>
+      </div>
+      <div class="resumo" id="resumo" aria-live="polite"></div>
+    </div>
+    <nav class="abas" role="tablist" aria-label="Seções do sistema">
+      <button role="tab" data-aba="produtos" class="aba ativa">Produtos</button>
+      <button role="tab" data-aba="movimentacoes" class="aba">Movimentações</button>
+      <button role="tab" data-aba="precificacao" class="aba">Precificação</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
+
+    <!-- ===== Produtos ===== -->
+    <section id="painel-produtos" class="painel">
+      <form id="form-produto" class="card" novalidate>
+        <h2 id="titulo-form-produto">Novo produto</h2>
+        <input type="hidden" id="produto-id">
+        <div class="grade">
+          <label>Nome da peça
+            <input id="produto-nome" placeholder="Ex.: Camiseta básica algodão" maxlength="120">
+            <small class="erro" data-erro="nome"></small></label>
+          <label>SKU
+            <input id="produto-sku" placeholder="Ex.: CAM-PRETA-M" maxlength="30">
+            <small class="erro" data-erro="sku"></small></label>
+          <label>Categoria
+            <select id="produto-categoria"></select>
+            <small class="erro" data-erro="categoria"></small></label>
+          <label>Tamanho
+            <select id="produto-tamanho"></select>
+            <small class="erro" data-erro="tamanho"></small></label>
+          <label>Cor
+            <input id="produto-cor" placeholder="Ex.: Preto" maxlength="40">
+            <small class="erro" data-erro="cor"></small></label>
+          <label>Preço de venda (R$)
+            <input id="produto-preco" type="number" min="0.01" step="0.01" placeholder="149,90">
+            <small class="erro" data-erro="preco"></small></label>
+          <label>Quantidade em estoque
+            <input id="produto-quantidade" type="number" min="0" step="1" value="0">
+            <small class="erro" data-erro="quantidade_estoque"></small></label>
+          <label>Estoque mínimo (alerta)
+            <input id="produto-minimo" type="number" min="0" step="1" value="5">
+            <small class="erro" data-erro="estoque_minimo"></small></label>
+        </div>
+        <div class="acoes">
+          <button type="submit" class="botao principal" id="botao-salvar-produto">Cadastrar produto</button>
+          <button type="button" class="botao" id="botao-cancelar-produto" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <div class="cabecalho-lista">
+          <h2>Produtos cadastrados</h2>
+          <span id="total-produtos" class="total"></span>
+        </div>
+        <div class="filtros">
+          <input id="filtro-busca" type="search" placeholder="Buscar por nome, SKU ou cor…">
+          <select id="filtro-categoria"><option value="">Todas as categorias</option></select>
+          <select id="filtro-tamanho"><option value="">Todos os tamanhos</option></select>
+        </div>
+        <div class="tabela-rolagem">
+          <table>
+            <thead><tr>
+              <th>Peça</th><th>SKU</th><th>Categoria</th><th>Tam.</th><th>Cor</th>
+              <th>Preço</th><th>Estoque</th><th>Ações</th>
+            </tr></thead>
+            <tbody id="lista-produtos"></tbody>
+          </table>
+        </div>
+        <div class="paginacao" id="paginacao-produtos"></div>
+      </div>
+    </section>
+
+    <!-- ===== Movimentações ===== -->
+    <section id="painel-movimentacoes" class="painel" hidden>
+      <form id="form-movimentacao" class="card" novalidate>
+        <h2>Registrar entrada ou saída</h2>
+        <p class="dica">A movimentação ajusta o estoque do produto automaticamente.
+          Saída maior que o estoque atual é bloqueada.</p>
+        <div class="grade">
+          <label>Produto
+            <select id="mov-produto"></select>
+            <small class="erro" data-erro="produto_id"></small></label>
+          <label>Tipo
+            <select id="mov-tipo">
+              <option value="entrada">Entrada (compra, devolução…)</option>
+              <option value="saida">Saída (venda, troca, avaria…)</option>
+            </select>
+            <small class="erro" data-erro="tipo"></small></label>
+          <label>Quantidade
+            <input id="mov-quantidade" type="number" min="1" step="1" value="1">
+            <small class="erro" data-erro="quantidade"></small></label>
+          <label>Motivo
+            <input id="mov-motivo" placeholder="Ex.: Compra do fornecedor" maxlength="120">
+            <small class="erro" data-erro="motivo"></small></label>
+        </div>
+        <div class="acoes">
+          <button type="submit" class="botao principal">Registrar movimentação</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <div class="cabecalho-lista">
+          <h2>Histórico de movimentações</h2>
+          <span id="total-movimentacoes" class="total"></span>
+        </div>
+        <div class="tabela-rolagem">
+          <table>
+            <thead><tr>
+              <th>Data</th><th>Produto</th><th>Tipo</th><th>Qtd.</th><th>Motivo</th><th>Ações</th>
+            </tr></thead>
+            <tbody id="lista-movimentacoes"></tbody>
+          </table>
+        </div>
+        <div class="paginacao" id="paginacao-movimentacoes"></div>
+      </div>
+    </section>
+
+    <!-- ===== Ferramenta nova: Precificação ===== -->
+    <section id="painel-precificacao" class="painel" hidden>
+      <form id="form-precificacao" class="card destaque" novalidate>
+        <h2>Calculadora de precificação e promoção</h2>
+        <p class="dica">Ferramenta nova, que não existia no sistema-base: informe o custo
+          da peça e a margem desejada para descobrir o preço de venda, o preço com
+          desconto de promoção e o lucro.</p>
+        <div class="grade">
+          <label>Custo da peça (R$)
+            <input id="preco-custo" type="number" min="0.01" step="0.01" placeholder="60,00">
+            <small class="erro" data-erro="custo"></small></label>
+          <label>Margem de lucro (%)
+            <input id="preco-margem" type="number" min="0" max="1000" step="1" value="100">
+            <small class="erro" data-erro="margem_percentual"></small></label>
+          <label>Desconto da promoção (%)
+            <input id="preco-desconto" type="number" min="0" max="90" step="1" value="0">
+            <small class="erro" data-erro="desconto_percentual"></small></label>
+          <label>Quantidade de peças
+            <input id="preco-quantidade" type="number" min="1" step="1" value="1">
+            <small class="erro" data-erro="quantidade"></small></label>
+        </div>
+        <div class="acoes">
+          <button type="submit" class="botao principal">Calcular preço</button>
+        </div>
+        <div id="resultado-precificacao" class="resultado" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>Controle de Estoque — Loja de Roupas · PHP + MySQL + JavaScript, sem frameworks</footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
