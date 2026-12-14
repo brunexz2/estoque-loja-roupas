@@ -1,7 +1,6 @@
 # Controle de Estoque — Loja de Roupas
 
-Sistema web de **controle de estoque de uma loja de roupas**, construído usando como
-base a arquitetura do [gestao-condominio](https://github.com/nathanesantana/gestao-condominio)
+Sistema web de **controle de estoque de uma loja de roupas**,
 (mesma stack sem frameworks: **PHP 8.3 + MariaDB 11 (compatível com MySQL) + HTML/CSS/JavaScript puro + Docker**,
 camadas Router → Controller → Service → Repository → PDO, paginação, validação dupla
 navegador + API e testes automatizados), mas com domínio, cores, estilos, validadores
